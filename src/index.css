@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0d1524;
+  --surface: #141f35;
+  --surface-elevated: #192742;
+  --fg: #f4eee4;
+  --muted: #a4b1c6;
+  --border: rgba(224, 178, 99, 0.18);
+  --primary: #e0b263;
+  --primary-fg: #111827;
+  --accent: #d48a72;
+  --gift-box: #8f2d3b;
+  --gift-box-dark: #6b1f2a;
+  --gift-ribbon: #e6bd72;
+  --gift-ribbon-dark: #b88b43;
+  --frame-bg: #f7f2e8;
+  --frame-border: rgba(247, 242, 232, 0.22);
+  --frame-shadow: 0 22px 48px -18px rgba(0, 0, 0, 0.65);
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Lora', Georgia, serif;
+  --body-tracking: 0.012em;
+  --display-weight: 500;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  letter-spacing: var(--body-tracking);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  text-wrap: balance;
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.theme-atmosphere-nuit {
+  background-image: radial-gradient(
+      circle at 20% 15%,
+      rgba(224, 178, 99, 0.08),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 82% 38%,
+      rgba(212, 138, 114, 0.06),
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 50% 85%,
+      rgba(224, 178, 99, 0.06),
+      transparent 50%
+    );
+}
+
+/* Compositor-only scroll reveal transitions */
+.reveal-block {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 780ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 780ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-block.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes gentle-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentle-float 2.8s ease-in-out infinite;
+}
+
+@keyframes gift-wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  20% {
+    transform: rotate(-2.5deg) scale(1.02);
+  }
+  40% {
+    transform: rotate(2.5deg) scale(1.02);
+  }
+  60% {
+    transform: rotate(-1.5deg) scale(1.01);
+  }
+  80% {
+    transform: rotate(1deg) scale(1.01);
+  }
+}
+
+.gift-hover:hover {
+  animation: gift-wiggle 650ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes sparkle-burst {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.4);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) scale(1.1);
+  }
+}
+
+.sparkle-particle {
+  animation: sparkle-burst 950ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes shake-soft {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  22% {
+    transform: translateX(-6px);
+  }
+  45% {
+    transform: translateX(6px);
+  }
+  68% {
+    transform: translateX(-3px);
+  }
+  85% {
+    transform: translateX(3px);
+  }
+}
+
+.animate-shake-soft {
+  animation: shake-soft 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-block {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-gentle-float,
+  .gift-hover:hover,
+  .sparkle-particle,
+  .animate-shake-soft {
+    animation: none;
+  }
+}
